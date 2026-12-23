@@ -1,0 +1,6 @@
+{
+  "name": "TripMate AI",
+  "description": "Intelligent Multi-Agent Travel Planning and Recommendation System powered by four coordinated AI agents.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

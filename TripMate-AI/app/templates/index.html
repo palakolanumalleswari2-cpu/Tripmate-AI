@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TripMate AI — Discover the World. We'll Plan the Journey.</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a href="/" class="brand">TripMate AI</a>
+    <nav class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#destinations">Explore</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#planner" class="btn-primary">Plan Your Trip</a>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Discover the World. We'll Plan the Journey.</h1>
+        <p>Explore beautiful destinations, discover unforgettable places, find comfortable stays, and create your perfect journey with intelligent AI travel planning.</p>
+        <a href="#planner" class="btn-primary">Start Planning</a>
+      </div>
+    </section>
+
+    <section id="planner" class="section planner-section">
+      <div class="container">
+        <h2>Plan Your Next Journey</h2>
+        <p class="subtitle">Share your route, dates, budget, and interests to receive personalised historical sights, natural wonders, hotel suggestions, daily schedules, and expense estimates.</p>
+
+        <form id="trip-form" class="card form-grid">
+          <div class="field">
+            <label for="origin">Starting Location</label>
+            <input id="origin" name="origin" type="text" placeholder="London" required>
+          </div>
+          <div class="field">
+            <label for="destination">Destination</label>
+            <input id="destination" name="destination" type="text" placeholder="Rome, Italy" required>
+          </div>
+          <div class="field">
+            <label for="departure_date">Departure Date</label>
+            <input id="departure_date" name="departure_date" type="date" required>
+          </div>
+          <div class="field">
+            <label for="return_date">Return Date</label>
+            <input id="return_date" name="return_date" type="date" required>
+          </div>
+          <div class="field">
+            <label for="travellers">Number of Travellers</label>
+            <input id="travellers" name="travellers" type="number" min="1" max="20" value="2" required>
+          </div>
+          <div class="field">
+            <label for="duration_days">Travel Duration (Days)</label>
+            <input id="duration_days" name="duration_days" type="number" min="1" max="30" placeholder="Auto-calculated">
+          </div>
+          <div class="field">
+            <label for="budget">Total Budget (USD)</label>
+            <input id="budget" name="budget" type="number" min="100" step="50" value="2800" required>
+          </div>
+          <div class="field">
+            <label for="preferences">Travel Preferences</label>
+            <input id="preferences" name="preferences" type="text" placeholder="History, nature, local dining">
+          </div>
+          <div class="field field-full">
+            <label for="special_requirements">Special Requirements</label>
+            <textarea id="special_requirements" name="special_requirements" rows="2" placeholder="Vegetarian meals, step-free access, family-friendly pace..."></textarea>
+          </div>
+          <div class="field field-full">
+            <label for="natural_language_request">Describe Your Ideal Trip</label>
+            <textarea id="natural_language_request" name="natural_language_request" rows="2" placeholder="Hidden viewpoints, famous monuments, relaxed evenings..."></textarea>
+          </div>
+          <div class="field-full form-actions">
+            <button type="submit" id="submit-btn" class="btn-primary">Start Planning</button>
+            <span id="form-status" class="status-text" role="status"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="destinations" class="section section-muted">
+      <div class="container">
+        <h2>Popular Destinations</h2>
+        <div class="feature-grid">
+          <article class="card"><h3>Kyoto, Japan</h3><p>Historic wooden pagodas, moss gardens, and calm tea-house neighborhoods.</p></article>
+          <article class="card"><h3>Rome, Italy</h3><p>Ancient monuments, sunlit piazzas, and timeless Roman dining traditions.</p></article>
+          <article class="card"><h3>Zermatt, Switzerland</h3><p>Mirror-like glacial lakes, scenic railways, and alpine mountain trails.</p></article>
+          <article class="card"><h3>Ubud, Bali</h3><p>Emerald rice terraces, craft villages, and peaceful valley retreats.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <h2>About TripMate AI</h2>
+        <p class="body-text">TripMate AI brings together heritage landmarks, natural landscapes, neighborhood stays, local food discoveries, and clear trip budgets in one organized plan—distinguishing live schedules and verified links from planning estimates.</p>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-muted">
+      <div class="container">
+        <h2>Contact</h2>
+        <p class="body-text">Have questions about planning your trip? Reach out to the TripMate AI team anytime.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 TripMate AI</p>
+  </footer>
+
+  <script src="/static/js/script.js"></script>
+</body>
+</html>
