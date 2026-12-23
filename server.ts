@@ -26,8 +26,6 @@ const GROQ_API_KEY = process.env.GROQ_API_KEY || '';
 const GROQ_MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
 const AVIATIONSTACK_API_KEY = process.env.AVIATIONSTACK_API_KEY || '';
 const TAVILY_API_KEY = process.env.TAVILY_API_KEY || '';
-const UNSPLASH_ACCESS_KEY = process.env.UNSPLASH_ACCESS_KEY || '';
-const PEXELS_API_KEY = process.env.PEXELS_API_KEY || '';
 
 const CITY_TO_IATA: Record<string, string> = {
   'new york': 'JFK',
@@ -444,54 +442,6 @@ async function fetchTavilyImageCandidates(
   }
 }
 
-async function fetchUnsplashPhotos(query: string, count = 2): Promise<RawImageCandidate[]> {
-  if (!UNSPLASH_ACCESS_KEY) return [];
-  try {
-    const res = await fetch(
-      `https://api.unsplash.com/search/photos?query=${encodeURIComponent(query)}&per_page=${count}&orientation=landscape`,
-      {
-        headers: { Authorization: `Client-ID ${UNSPLASH_ACCESS_KEY}` },
-        signal: AbortSignal.timeout(6000),
-      }
-    );
-    if (!res.ok) return [];
-    const json: any = await res.json();
-    return (json?.results || [])
-      .map((p: any) => ({
-        url: String(p?.urls?.regular || p?.urls?.small || ''),
-        description: String(p?.alt_description || p?.description || ''),
-        source: 'Unsplash',
-      }))
-      .filter((c: RawImageCandidate) => isUsablePhotoUrl(c.url));
-  } catch {
-    return [];
-  }
-}
-
-async function fetchPexelsPhotos(query: string, count = 2): Promise<RawImageCandidate[]> {
-  if (!PEXELS_API_KEY) return [];
-  try {
-    const res = await fetch(
-      `https://api.pexels.com/v1/search?query=${encodeURIComponent(query)}&per_page=${count}&orientation=landscape`,
-      {
-        headers: { Authorization: PEXELS_API_KEY },
-        signal: AbortSignal.timeout(6000),
-      }
-    );
-    if (!res.ok) return [];
-    const json: any = await res.json();
-    return (json?.photos || [])
-      .map((p: any) => ({
-        url: String(p?.src?.large || p?.src?.medium || ''),
-        description: String(p?.alt || ''),
-        source: 'Pexels',
-      }))
-      .filter((c: RawImageCandidate) => isUsablePhotoUrl(c.url));
-  } catch {
-    return [];
-  }
-}
-
 async function lookupWikipediaPhoto(
   queries: string[],
   mustMatchTokens: string[] = []
@@ -597,26 +547,6 @@ async function resolvePlacePhotos(
         : `${name} ${cityOnly} scenic nature landscape photo`;
     const tavily = await fetchTavilyImageCandidates(q, 3);
     for (const c of tavily.slice(0, 3)) {
-      if (!urls.includes(c.url) && (!usedUrls || !usedUrls.has(c.url))) {
-        urls.push(c.url);
-        if (!source) source = c.source;
-      }
-    }
-  }
-
-  if (urls.length === 0 && UNSPLASH_ACCESS_KEY) {
-    const unsplash = await fetchUnsplashPhotos(`${name} ${cityOnly}`, 2);
-    for (const c of unsplash) {
-      if (!urls.includes(c.url) && (!usedUrls || !usedUrls.has(c.url))) {
-        urls.push(c.url);
-        if (!source) source = c.source;
-      }
-    }
-  }
-
-  if (urls.length === 0 && PEXELS_API_KEY) {
-    const pexels = await fetchPexelsPhotos(`${name} ${cityOnly}`, 2);
-    for (const c of pexels) {
       if (!urls.includes(c.url) && (!usedUrls || !usedUrls.has(c.url))) {
         urls.push(c.url);
         if (!source) source = c.source;

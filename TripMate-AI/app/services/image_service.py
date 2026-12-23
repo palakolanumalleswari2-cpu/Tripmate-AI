@@ -1,9 +1,8 @@
-"""Multi-source image retrieval service for TripMate AI (Wikimedia Commons, Tavily, optional Unsplash/Pexels)."""
+"""Multi-source image retrieval service for TripMate AI (Wikimedia Commons and Tavily)."""
 
 from __future__ import annotations
 
 import logging
-import os
 import re
 from typing import Any
 from urllib.parse import quote
@@ -166,41 +165,3 @@ async def fetch_wikipedia_place_photo(query: str) -> dict[str, Any]:
         logger.debug("Wikimedia lookup failed for %s: %s", query, exc)
 
     return {"url": None, "source": "", "page_url": None}
-
-
-async def fetch_optional_stock_photo(query: str) -> dict[str, str] | None:
-    """Optional Unsplash or Pexels lookup when backend keys are configured."""
-    unsplash_key = os.getenv("UNSPLASH_ACCESS_KEY", "").strip()
-    if unsplash_key:
-        try:
-            async with httpx.AsyncClient(timeout=6.0) as client:
-                res = await client.get(
-                    "https://api.unsplash.com/search/photos",
-                    params={"query": query, "per_page": 2, "orientation": "landscape"},
-                    headers={"Authorization": f"Client-ID {unsplash_key}"},
-                )
-            if res.is_success:
-                for p in res.json().get("results", []):
-                    u = (p.get("urls") or {}).get("regular") or ""
-                    if is_usable_photo_url(u):
-                        return {"url": u, "source": "Unsplash"}
-        except httpx.HTTPError:
-            pass
-
-    pexels_key = os.getenv("PEXELS_API_KEY", "").strip()
-    if pexels_key:
-        try:
-            async with httpx.AsyncClient(timeout=6.0) as client:
-                res = await client.get(
-                    "https://api.pexels.com/v1/search",
-                    params={"query": query, "per_page": 2, "orientation": "landscape"},
-                    headers={"Authorization": pexels_key},
-                )
-            if res.is_success:
-                for p in res.json().get("photos", []):
-                    u = (p.get("src") or {}).get("large") or ""
-                    if is_usable_photo_url(u):
-                        return {"url": u, "source": "Pexels"}
-        except httpx.HTTPError:
-            pass
-    return None
